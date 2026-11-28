@@ -4290,9 +4290,10 @@ button, input, textarea, select {
 }
 
 .footer-brand-logo {
-  height: 92px;
+  height: 62px;
+  max-height: 64px;
   width: auto;
-  max-width: 260px;
+  max-width: 250px;
   display: block;
   margin-bottom: 18px;
   object-fit: contain;
@@ -4397,6 +4398,28 @@ button, input, textarea, select {
 [data-theme="light"] .social-icon-btn.social-tw:hover {
   background: rgba(15, 23, 42, 0.16);
   border-color: #0F172A;
+}
+
+.social-icon-btn.social-yt {
+  color: #FF0000;
+  background: rgba(255, 0, 0, 0.14);
+  border-color: rgba(255, 0, 0, 0.35);
+}
+
+.social-icon-btn.social-yt:hover {
+  background: rgba(255, 0, 0, 0.24);
+  border-color: #FF0000;
+}
+
+.social-icon-btn.social-pi {
+  color: #E60023;
+  background: rgba(230, 0, 35, 0.14);
+  border-color: rgba(230, 0, 35, 0.35);
+}
+
+.social-icon-btn.social-pi:hover {
+  background: rgba(230, 0, 35, 0.24);
+  border-color: #E60023;
 }
 
 .footer-col-title {

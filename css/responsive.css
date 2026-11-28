@@ -90,7 +90,8 @@
   }
 
   .brand-logo-img,
-  .logo-img {
+  .logo-img,
+  .footer-brand-logo {
     height: 50px;
     max-width: 195px;
   }
@@ -241,8 +242,8 @@
   }
 
   .footer-brand-logo {
-    height: 78px;
-    max-width: 220px;
+    height: 44px;
+    max-width: 165px;
   }
 
   .hero-title {
