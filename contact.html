@@ -397,6 +397,121 @@
       border-color: #2563EB !important;
       color: #1D4ED8 !important;
     }
+    .cv-dropzone {
+      position: relative;
+      border: 1.5px dashed rgba(59, 130, 246, 0.45);
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      background: rgba(37, 99, 235, 0.06);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cv-dropzone:hover,
+    .cv-dropzone.is-dragover {
+      border-color: #3B82F6;
+      background: rgba(37, 99, 235, 0.14);
+      transform: translateY(-1px);
+    }
+    [data-theme="light"] .cv-dropzone {
+      background: #F8FAFC !important;
+      border-color: #93C5FD !important;
+    }
+    [data-theme="light"] .cv-dropzone:hover,
+    [data-theme="light"] .cv-dropzone.is-dragover {
+      background: #EFF6FF !important;
+      border-color: #2563EB !important;
+    }
+    .cv-dropzone-icon {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 8px;
+      border-radius: 10px;
+      background: rgba(59, 130, 246, 0.16);
+      color: #60A5FA;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    [data-theme="light"] .cv-dropzone-icon {
+      background: #DBEAFE !important;
+      color: #1D4ED8 !important;
+    }
+    .cv-dropzone-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-white, #FFFFFF);
+      margin-bottom: 3px;
+    }
+    [data-theme="light"] .cv-dropzone-title {
+      color: #0F172A !important;
+    }
+    .cv-dropzone-title span {
+      color: #60A5FA;
+      text-decoration: underline;
+    }
+    [data-theme="light"] .cv-dropzone-title span {
+      color: #1D4ED8 !important;
+    }
+    .cv-dropzone-hint {
+      font-size: 0.76rem;
+      color: var(--text-dim, #94A3B8);
+    }
+    .cv-file-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34D399;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .cv-file-chip[hidden] {
+      display: none !important;
+    }
+    [data-theme="light"] .cv-file-chip {
+      background: #ECFDF5 !important;
+      border-color: #6EE7B7 !important;
+      color: #047857 !important;
+    }
+    .cv-file-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .cv-file-remove {
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .cv-file-remove:hover {
+      background: rgba(239, 68, 68, 0.16);
+      color: #F87171;
+    }
+    .cv-error-msg {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #F87171;
+    }
+    .cv-error-msg[hidden] {
+      display: none !important;
+    }
     @media (max-width: 640px) {
       .career-modal-dialog {
         padding: 22px 18px;
@@ -966,8 +1081,8 @@
             Don't see a role that matches your exact stack? We always welcome talented engineers, QA specialists, and digital strategists. Submit your profile online or forward your CV and GitHub/Portfolio to <a href="#" class="contact-link" data-apply-role="General Application" data-apply-meta="Open Talent Pool · Engineering & Digital"><strong>gigasoftbd@gmail.com</strong></a>.
           </p>
           <div style="margin-top: 16px;">
-            <button type="button" class="btn-swiss-primary" data-apply-role="General Application" data-apply-meta="Open Talent Pool · Engineering & Digital" style="padding: 12px 24px; font-size: 0.92rem;">
-              <span>Submit General Application &rarr;</span>
+            <button type="button" class="btn-swiss-primary" data-apply-role="General Application" data-apply-meta="Open Talent Pool · Drop Your CV" style="padding: 12px 24px; font-size: 0.92rem;">
+              <span>Drop Your CV / General Application &rarr;</span>
             </button>
           </div>
         </div>
@@ -1014,12 +1129,31 @@
                 </select>
               </div>
               <div class="form-group full-width">
-                <label class="form-label" for="applyCvLink">CV / Resume or Portfolio Link (Google Drive / LinkedIn / GitHub) *</label>
-                <input type="url" id="applyCvLink" class="form-input" placeholder="https://drive.google.com/... or https://github.com/..." required>
+                <label class="form-label" for="applyCvFile">Drop Your CV / Resume (PDF, DOC, DOCX) *</label>
+                <div class="cv-dropzone" id="cvDropzone" role="button" tabindex="0" aria-label="Drop your CV here or click to browse">
+                  <input type="file" id="applyCvFile" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+                  <div class="cv-dropzone-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  </div>
+                  <div class="cv-dropzone-title">Drag &amp; drop your CV here, or <span>Browse Files</span></div>
+                  <div class="cv-dropzone-hint">Supports PDF, DOC, DOCX &bull; Max file size 3 MB</div>
+                </div>
+                <div class="cv-file-chip" id="cvFileChip" hidden>
+                  <span class="cv-file-meta">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    <span id="cvFileName">resume.pdf</span>
+                  </span>
+                  <button type="button" class="cv-file-remove" id="cvFileRemove" aria-label="Remove attached CV">&times;</button>
+                </div>
+                <div class="cv-error-msg" id="cvErrorMsg" hidden></div>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="applyCvLink">Portfolio / GitHub / LinkedIn Link (Optional if CV uploaded)</label>
+                <input type="url" id="applyCvLink" class="form-input" placeholder="https://github.com/... or https://linkedin.com/in/...">
               </div>
               <div class="form-group full-width">
                 <label class="form-label" for="applyNote">Cover Note &amp; Key Skills *</label>
-                <textarea id="applyNote" class="form-textarea" placeholder="Briefly share your core stack, notable projects, expected salary, and notice period..." required style="min-height: 100px;"></textarea>
+                <textarea id="applyNote" class="form-textarea" placeholder="Briefly share your core stack, notable projects, expected salary, and notice period..." required style="min-height: 92px;"></textarea>
               </div>
             </div>
 
@@ -1456,9 +1590,118 @@
         });
       }
 
+      // CV Drag & Drop / File Upload Handler
+      const cvDropzone = document.getElementById('cvDropzone');
+      const cvFileInput = document.getElementById('applyCvFile');
+      const cvFileChip = document.getElementById('cvFileChip');
+      const cvFileNameEl = document.getElementById('cvFileName');
+      const cvFileRemoveBtn = document.getElementById('cvFileRemove');
+      const cvErrorMsg = document.getElementById('cvErrorMsg');
+      let selectedCvFile = null;
+      const MAX_CV_BYTES = 3 * 1024 * 1024; // 3 MB
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      function clearSelectedCv() {
+        selectedCvFile = null;
+        if (cvFileInput) cvFileInput.value = '';
+        if (cvFileChip) cvFileChip.hidden = true;
+        if (cvErrorMsg) cvErrorMsg.hidden = true;
+      }
+
+      function handleCvFile(file) {
+        if (!file) return;
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        if (!['pdf', 'doc', 'docx'].includes(ext)) {
+          clearSelectedCv();
+          if (cvErrorMsg) {
+            cvErrorMsg.textContent = 'Unsupported file format. Please upload a PDF, DOC, or DOCX file.';
+            cvErrorMsg.hidden = false;
+          }
+          return;
+        }
+        if (file.size > MAX_CV_BYTES) {
+          clearSelectedCv();
+          if (cvErrorMsg) {
+            cvErrorMsg.textContent = 'File exceeds 3 MB limit. Please upload a smaller PDF/DOCX or paste a Google Drive link below.';
+            cvErrorMsg.hidden = false;
+          }
+          return;
+        }
+        selectedCvFile = file;
+        if (cvErrorMsg) cvErrorMsg.hidden = true;
+        if (cvFileNameEl) cvFileNameEl.textContent = file.name + ' (' + formatBytes(file.size) + ')';
+        if (cvFileChip) cvFileChip.hidden = false;
+      }
+
+      if (cvDropzone && cvFileInput) {
+        cvDropzone.addEventListener('click', () => cvFileInput.click());
+        cvDropzone.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            cvFileInput.click();
+          }
+        });
+        cvFileInput.addEventListener('change', () => {
+          if (cvFileInput.files && cvFileInput.files[0]) {
+            handleCvFile(cvFileInput.files[0]);
+          }
+        });
+        ['dragenter', 'dragover'].forEach((evt) => {
+          cvDropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            cvDropzone.classList.add('is-dragover');
+          });
+        });
+        ['dragleave', 'drop'].forEach((evt) => {
+          cvDropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            cvDropzone.classList.remove('is-dragover');
+          });
+        });
+        cvDropzone.addEventListener('drop', (e) => {
+          const dt = e.dataTransfer;
+          if (dt && dt.files && dt.files[0]) {
+            handleCvFile(dt.files[0]);
+          }
+        });
+      }
+
+      if (cvFileRemoveBtn) {
+        cvFileRemoveBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          clearSelectedCv();
+        });
+      }
+
+      function readFileAsBase64(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(new Error('Failed to read CV file'));
+          reader.readAsDataURL(file);
+        });
+      }
+
       if (careerForm && careerAlert) {
         careerForm.addEventListener('submit', async (e) => {
           e.preventDefault();
+          const applicantCvLink = document.getElementById('applyCvLink').value.trim();
+
+          if (!selectedCvFile && !applicantCvLink) {
+            if (cvErrorMsg) {
+              cvErrorMsg.textContent = 'Please drop/upload your CV file (PDF, DOC, DOCX) or provide a CV/Portfolio link.';
+              cvErrorMsg.hidden = false;
+            }
+            return;
+          }
+
           const submitBtn = careerForm.querySelector('button[type="submit"]');
           const originalHtml = submitBtn.innerHTML;
           submitBtn.disabled = true;
@@ -1469,14 +1712,14 @@
           const applicantEmail = document.getElementById('applyEmail').value.trim();
           const applicantPhone = document.getElementById('applyPhone').value.trim();
           const applicantExp = document.getElementById('applyExp').value;
-          const applicantCv = document.getElementById('applyCvLink').value.trim();
           const applicantNote = document.getElementById('applyNote').value.trim();
 
           const formattedMessage =
             'Position Applied: ' + role + '\n' +
             'Experience Level: ' + applicantExp + '\n' +
-            'CV / Portfolio Link: ' + applicantCv + '\n\n' +
-            'Cover Note & Key Skills:\n' + applicantNote;
+            (selectedCvFile ? 'Attached CV File: ' + selectedCvFile.name + ' (' + formatBytes(selectedCvFile.size) + ')\n' : '') +
+            (applicantCvLink ? 'Portfolio / CV Link: ' + applicantCvLink + '\n' : '') +
+            '\nCover Note & Key Skills:\n' + applicantNote;
 
           const payload = {
             name: applicantName,
@@ -1485,6 +1728,19 @@
             service: 'Career Application — ' + role,
             message: formattedMessage
           };
+
+          if (selectedCvFile) {
+            try {
+              const dataUrl = await readFileAsBase64(selectedCvFile);
+              payload.attachment = {
+                filename: selectedCvFile.name,
+                content: dataUrl,
+                contentType: selectedCvFile.type || 'application/pdf'
+              };
+            } catch (readErr) {
+              // Proceed gracefully if file read fails
+            }
+          }
 
           let refId = 'GSL-HR-' + Date.now().toString().slice(-6);
           let sent = false;
@@ -1506,21 +1762,23 @@
 
           if (!sent) {
             try {
+              const fd = new FormData();
+              fd.append('_subject', 'Job Application [' + refId + ']: ' + role + ' — ' + applicantName);
+              fd.append('_replyto', applicantEmail);
+              fd.append('_captcha', 'false');
+              fd.append('position', role);
+              fd.append('applicant_name', applicantName);
+              fd.append('applicant_email', applicantEmail);
+              fd.append('applicant_phone', applicantPhone);
+              fd.append('experience', applicantExp);
+              if (applicantCvLink) fd.append('cv_portfolio_link', applicantCvLink);
+              fd.append('cover_note', applicantNote);
+              if (selectedCvFile) fd.append('attachment', selectedCvFile, selectedCvFile.name);
+
               const fsRes = await fetch('https://formsubmit.co/ajax/gigasoftbd@gmail.com', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify({
-                  _subject: 'Job Application [' + refId + ']: ' + role + ' — ' + applicantName,
-                  _replyto: applicantEmail,
-                  _captcha: 'false',
-                  position: role,
-                  applicant_name: applicantName,
-                  applicant_email: applicantEmail,
-                  applicant_phone: applicantPhone,
-                  experience: applicantExp,
-                  cv_portfolio_link: applicantCv,
-                  cover_note: applicantNote
-                })
+                headers: { 'Accept': 'application/json' },
+                body: fd
               });
               if (fsRes.ok) sent = true;
             } catch (fsErr) {
@@ -1528,6 +1786,7 @@
             }
           }
 
+          const cvNote = selectedCvFile ? ' along with your CV (<strong>' + selectedCvFile.name + '</strong>)' : '';
           careerAlert.style.display = 'block';
           careerAlert.style.background = 'rgba(16, 185, 129, 0.14)';
           careerAlert.style.color = '#10B981';
@@ -1537,10 +1796,11 @@
           careerAlert.style.marginBottom = '18px';
           careerAlert.innerHTML =
             '<strong>Application Submitted!</strong> Reference ID: <code>' + refId +
-            '</code>. Your application for <strong>' + role +
-            '</strong> has been sent to <strong>gigasoftbd@gmail.com</strong>. Our hiring team will review your CV and contact you shortly.';
+            '</code>. Your application for <strong>' + role + '</strong>' + cvNote +
+            ' has been sent to <strong>gigasoftbd@gmail.com</strong>. Our hiring team will review your profile and contact you shortly.';
 
           careerForm.reset();
+          clearSelectedCv();
           submitBtn.disabled = false;
           submitBtn.innerHTML = originalHtml;
         });

@@ -42,6 +42,21 @@ module.exports = async (req, res) => {
     const service = (body.service || body.serviceSelect || 'General Software Inquiry').trim();
     const message = (body.message || body.projectMessage || '').trim();
 
+    // Optional CV/Resume Attachment (base64 encoded PDF/DOC/DOCX up to ~3MB raw)
+    let attachment = null;
+    if (body.attachment && body.attachment.filename && body.attachment.content) {
+      const safeFilename = String(body.attachment.filename).replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 120);
+      const ext = safeFilename.toLowerCase().split('.').pop();
+      const base64Data = String(body.attachment.content).replace(/^data:[^;]+;base64,/, '');
+      if (['pdf', 'doc', 'docx'].includes(ext) && base64Data.length <= 4400000) {
+        attachment = {
+          filename: safeFilename,
+          content: base64Data,
+          contentType: body.attachment.contentType || 'application/octet-stream'
+        };
+      }
+    }
+
     // Basic Validation
     if (!name || !phone || !email || !message) {
       return res.status(422).json({
@@ -54,6 +69,10 @@ module.exports = async (req, res) => {
     const destinationEmail = process.env.CONTACT_RECEIVER_EMAIL || 'gigasoftbd@gmail.com';
     const bccEmail = process.env.CONTACT_BCC_EMAIL || 'gigasoftbd@gmail.com';
     let submittedAt = new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }) + ' (BST)';
+    const attachmentLine = attachment ? `\nAttached CV:    ${attachment.filename}` : '';
+    const attachmentHtmlRow = attachment
+      ? `<div class="field"><div class="label">Attached CV / Resume</div><div class="value" style="color:#34D399;">${attachment.filename}</div></div>`
+      : '';
 
     // Plain text and HTML templates
     const textContent = `
@@ -62,7 +81,7 @@ New Consultation Request [${referenceId}]
 Client Name:    ${name}
 Email Address:  ${email}
 Phone/WhatsApp: ${phone}
-Service:        ${service}
+Service:        ${service}${attachmentLine}
 Timestamp:      ${submittedAt}
 
 Project Details:
@@ -95,7 +114,7 @@ Sent via Giga Soft Limited (gigasoftbd.com)
   <div class="card">
     <div class="header">
       <h1>GIGA SOFT LIMITED</h1>
-      <p>New Client Consultation Request &bull; ${referenceId}</p>
+      <p>New Submission &bull; ${referenceId}</p>
     </div>
     <div class="content">
       <div class="meta-box">
@@ -103,11 +122,11 @@ Sent via Giga Soft Limited (gigasoftbd.com)
         <strong>Submitted:</strong> ${submittedAt}
       </div>
       <div class="field">
-        <div class="label">Client Name</div>
+        <div class="label">Name</div>
         <div class="value">${name}</div>
       </div>
       <div class="field">
-        <div class="label">Corporate Email</div>
+        <div class="label">Email</div>
         <div class="value"><a href="mailto:${email}" style="color:#38BDF8; text-decoration:none;">${email}</a></div>
       </div>
       <div class="field">
@@ -115,11 +134,12 @@ Sent via Giga Soft Limited (gigasoftbd.com)
         <div class="value"><a href="tel:${phone}" style="color:#38BDF8; text-decoration:none;">${phone}</a></div>
       </div>
       <div class="field">
-        <div class="label">Service Requested</div>
+        <div class="label">Subject / Service</div>
         <div class="value" style="color:#FB923C;">${service}</div>
       </div>
+      ${attachmentHtmlRow}
       <div class="field">
-        <div class="label">Project Specifications &amp; Requirements</div>
+        <div class="label">Details &amp; Notes</div>
         <div class="msg-box">${message.replace(/\n/g, '<br>')}</div>
       </div>
     </div>
@@ -151,15 +171,23 @@ Sent via Giga Soft Limited (gigasoftbd.com)
           }
         });
 
-        await transporter.sendMail({
+        const mailOpts = {
           from: `"Giga Soft Limited Portal" <${process.env.SMTP_USER || destinationEmail}>`,
           to: destinationEmail,
           bcc: bccEmail,
           replyTo: `"${name}" <${email}>`,
-          subject: `[${referenceId}] New Consultation Request &mdash; ${name} (${service})`,
+          subject: `[${referenceId}] ${service} — ${name}`,
           text: textContent,
           html: htmlContent
-        });
+        };
+        if (attachment) {
+          mailOpts.attachments = [{
+            filename: attachment.filename,
+            content: Buffer.from(attachment.content, 'base64'),
+            contentType: attachment.contentType
+          }];
+        }
+        await transporter.sendMail(mailOpts);
 
         deliveredVia = 'smtp';
         console.log(`[SMTP] Successfully dispatched inquiry #${referenceId} to ${destinationEmail}`);
@@ -171,21 +199,28 @@ Sent via Giga Soft Limited (gigasoftbd.com)
     // 2. Resend API (if configured in environment)
     if (process.env.RESEND_API_KEY && deliveredVia !== 'smtp') {
       try {
+        const resendBody = {
+          from: process.env.EMAIL_FROM || 'Giga Soft Limited <onboarding@resend.dev>',
+          to: [destinationEmail],
+          bcc: [bccEmail],
+          reply_to: email,
+          subject: `[${referenceId}] ${service} — ${name}`,
+          html: htmlContent,
+          text: textContent
+        };
+        if (attachment) {
+          resendBody.attachments = [{
+            filename: attachment.filename,
+            content: attachment.content
+          }];
+        }
         const resendResponse = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
             'Content-Type': 'application/json'
           },
-          body: JSON.stringify({
-            from: process.env.EMAIL_FROM || 'Giga Soft Limited <onboarding@resend.dev>',
-            to: [destinationEmail],
-            bcc: [bccEmail],
-            reply_to: email,
-            subject: `[${referenceId}] New Consultation Request &mdash; ${name} (${service})`,
-            html: htmlContent,
-            text: textContent
-          })
+          body: JSON.stringify(resendBody)
         });
 
         if (resendResponse.ok) {
@@ -197,28 +232,50 @@ Sent via Giga Soft Limited (gigasoftbd.com)
       }
     }
 
-    // 3. FormSubmit Server-Side Fallback Dispatch
+    // 3. FormSubmit Server-Side Fallback Dispatch (supports multipart CV attachment)
     if (deliveredVia === 'logged') {
       try {
-        const fsRes = await fetch(`https://formsubmit.co/ajax/${destinationEmail}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json'
-          },
-          body: JSON.stringify({
-            _subject: `New Consultation Request [${referenceId}] - ${name} (${service})`,
-            _replyto: email,
-            _captcha: 'false',
-            reference_id: referenceId,
-            client_name: name,
-            client_email: email,
-            client_phone: phone,
-            service_requested: service,
-            project_message: message,
-            timestamp: submittedAt
-          })
-        });
+        let fsRes;
+        if (attachment && typeof FormData !== 'undefined' && typeof Blob !== 'undefined') {
+          const fd = new FormData();
+          fd.append('_subject', `[${referenceId}] ${service} - ${name}`);
+          fd.append('_replyto', email);
+          fd.append('_captcha', 'false');
+          fd.append('reference_id', referenceId);
+          fd.append('client_name', name);
+          fd.append('client_email', email);
+          fd.append('client_phone', phone);
+          fd.append('service_requested', service);
+          fd.append('project_message', message);
+          fd.append('timestamp', submittedAt);
+          const fileBuf = Buffer.from(attachment.content, 'base64');
+          fd.append('attachment', new Blob([fileBuf], { type: attachment.contentType }), attachment.filename);
+          fsRes = await fetch(`https://formsubmit.co/ajax/${destinationEmail}`, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: fd
+          });
+        } else {
+          fsRes = await fetch(`https://formsubmit.co/ajax/${destinationEmail}`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+              _subject: `[${referenceId}] ${service} - ${name}`,
+              _replyto: email,
+              _captcha: 'false',
+              reference_id: referenceId,
+              client_name: name,
+              client_email: email,
+              client_phone: phone,
+              service_requested: service,
+              project_message: message,
+              timestamp: submittedAt
+            })
+          });
+        }
         if (fsRes.ok) {
           deliveredVia = 'formsubmit_webhook';
           console.log(`[FormSubmit] Inquiry #${referenceId} sent to ${destinationEmail}`);
