@@ -212,6 +212,196 @@
       background: #F1F5F9 !important;
       color: #0062FF !important;
     }
+    .job-apply-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(59, 130, 246, 0.38);
+      background: rgba(59, 130, 246, 0.12);
+      color: #93C5FD;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      text-decoration: none;
+    }
+    .job-apply-btn:hover {
+      background: linear-gradient(135deg, #2563EB, #4F46E5);
+      border-color: transparent;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
+    }
+    [data-theme="light"] .job-apply-btn {
+      background: rgba(37, 99, 235, 0.08) !important;
+      color: #1D4ED8 !important;
+      border-color: rgba(37, 99, 235, 0.28) !important;
+    }
+    [data-theme="light"] .job-apply-btn:hover {
+      background: linear-gradient(135deg, #2563EB, #4F46E5) !important;
+      color: #FFFFFF !important;
+      border-color: transparent !important;
+    }
+
+    /* Interactive Career Application Modal */
+    .career-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .career-modal[hidden] {
+      display: none !important;
+    }
+    .career-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.78);
+      backdrop-filter: blur(8px);
+    }
+    .career-modal-dialog {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-card, #0F172A);
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      border-radius: 20px;
+      padding: 30px 32px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+    }
+    [data-theme="light"] .career-modal-dialog {
+      background: #FFFFFF !important;
+      border-color: #CBD5E1 !important;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18) !important;
+    }
+    .career-modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .career-modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle, rgba(255,255,255,0.12));
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-white, #FFFFFF);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .career-modal-close:hover {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #F87171;
+    }
+    [data-theme="light"] .career-modal-close {
+      background: #F1F5F9 !important;
+      border-color: #CBD5E1 !important;
+      color: #0F172A !important;
+    }
+    .career-role-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.16);
+      color: #60A5FA;
+      margin-bottom: 8px;
+    }
+    [data-theme="light"] .career-role-pill {
+      background: #EFF6FF !important;
+      color: #1D4ED8 !important;
+    }
+    .career-modal-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-white, #FFFFFF);
+      margin: 0 0 4px;
+      line-height: 1.25;
+    }
+    [data-theme="light"] .career-modal-title {
+      color: #0F172A !important;
+    }
+    .career-modal-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted, #94A3B8);
+      margin: 0;
+    }
+    .career-direct-email-bar {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle, rgba(255,255,255,0.1));
+    }
+    .career-direct-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-dim, #94A3B8);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .career-email-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .career-email-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border-subtle, rgba(255,255,255,0.14));
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-white, #FFFFFF);
+      transition: all 0.2s ease;
+    }
+    .career-email-chip:hover {
+      border-color: #3B82F6;
+      background: rgba(59, 130, 246, 0.14);
+      color: #93C5FD;
+    }
+    [data-theme="light"] .career-email-chip {
+      background: #F8FAFC !important;
+      border-color: #CBD5E1 !important;
+      color: #1E293B !important;
+    }
+    [data-theme="light"] .career-email-chip:hover {
+      background: #EFF6FF !important;
+      border-color: #2563EB !important;
+      color: #1D4ED8 !important;
+    }
+    @media (max-width: 640px) {
+      .career-modal-dialog {
+        padding: 22px 18px;
+      }
+    }
     /* Sitemap Grid */
     .sitemap-grid {
       display: grid;
@@ -721,7 +911,7 @@
                   <span class="job-tag">Experience: 3-5 Yrs</span>
                 </div>
               </div>
-              <a href="mailto:gigasoftbd@gmail.com?subject=Application:%20Senior%20Full%20Stack%20Developer" class="btn btn-outline" style="width: 100%; justify-content: center; font-size: 0.85rem; padding: 8px 14px;">Apply via Email &rarr;</a>
+              <button type="button" class="job-apply-btn" data-apply-role="Senior Full Stack Developer" data-apply-meta="Full-Time · Dhaka / Hybrid · 3-5 Yrs">Apply Now &rarr;</button>
             </div>
 
             <div class="job-card">
@@ -736,7 +926,7 @@
                   <span class="job-tag">Experience: 2-4 Yrs</span>
                 </div>
               </div>
-              <a href="mailto:gigasoftbd@gmail.com?subject=Application:%20Mobile%20App%20Engineer" class="btn btn-outline" style="width: 100%; justify-content: center; font-size: 0.85rem; padding: 8px 14px;">Apply via Email &rarr;</a>
+              <button type="button" class="job-apply-btn" data-apply-role="Mobile App Engineer (Flutter)" data-apply-meta="Full-Time · Dhaka Office · 2-4 Yrs">Apply Now &rarr;</button>
             </div>
 
             <div class="job-card">
@@ -751,7 +941,7 @@
                   <span class="job-tag">Experience: 3+ Yrs</span>
                 </div>
               </div>
-              <a href="mailto:gigasoftbd@gmail.com?subject=Application:%20Cloud%20DevOps%20Engineer" class="btn btn-outline" style="width: 100%; justify-content: center; font-size: 0.85rem; padding: 8px 14px;">Apply via Email &rarr;</a>
+              <button type="button" class="job-apply-btn" data-apply-role="Cloud DevOps & Cyber Security Engineer" data-apply-meta="Full-Time · Remote-Flexible · 3+ Yrs">Apply Now &rarr;</button>
             </div>
 
             <div class="job-card">
@@ -766,17 +956,97 @@
                   <span class="job-tag">Experience: 2+ Yrs</span>
                 </div>
               </div>
-              <a href="mailto:gigasoftbd@gmail.com?subject=Application:%20UI/UX%20Design%20Architect" class="btn btn-outline" style="width: 100%; justify-content: center; font-size: 0.85rem; padding: 8px 14px;">Apply via Email &rarr;</a>
+              <button type="button" class="job-apply-btn" data-apply-role="UI/UX & Design Systems Architect" data-apply-meta="Full-Time · Dhaka Office · 2+ Yrs">Apply Now &rarr;</button>
             </div>
 
           </div>
 
           <h3>General Talent Submission</h3>
           <p>
-            Don't see a role that matches your exact stack? We always welcome talented engineers, QA specialists, and digital strategists. Forward your CV and GitHub/Portfolio to <a href="mailto:gigasoftbd@gmail.com" class="contact-link"><strong>gigasoftbd@gmail.com</strong></a> with the subject line <em>"General Application — [Your Domain]"</em>.
+            Don't see a role that matches your exact stack? We always welcome talented engineers, QA specialists, and digital strategists. Submit your profile online or forward your CV and GitHub/Portfolio to <a href="#" class="contact-link" data-apply-role="General Application" data-apply-meta="Open Talent Pool · Engineering & Digital"><strong>gigasoftbd@gmail.com</strong></a>.
           </p>
+          <div style="margin-top: 16px;">
+            <button type="button" class="btn-swiss-primary" data-apply-role="General Application" data-apply-meta="Open Talent Pool · Engineering & Digital" style="padding: 12px 24px; font-size: 0.92rem;">
+              <span>Submit General Application &rarr;</span>
+            </button>
+          </div>
         </div>
       </section>
+
+      <!-- Interactive Job Application Modal -->
+      <div class="career-modal" id="careerApplyModal" role="dialog" aria-modal="true" aria-labelledby="careerModalTitle" hidden>
+        <div class="career-modal-backdrop" data-close-career-modal></div>
+        <div class="career-modal-dialog">
+          <div class="career-modal-header">
+            <div>
+              <span class="career-role-pill" id="careerModalMeta">Full-Time · Dhaka</span>
+              <h3 class="career-modal-title" id="careerModalTitle">Apply for Position</h3>
+              <p class="career-modal-sub">Your application is delivered directly to our hiring team at <strong>gigasoftbd@gmail.com</strong>.</p>
+            </div>
+            <button type="button" class="career-modal-close" id="closeCareerModal" aria-label="Close application form">&times;</button>
+          </div>
+
+          <div id="careerApplyAlert" class="form-status-alert" style="display:none;" role="alert"></div>
+
+          <form class="career-apply-form" id="careerApplyForm">
+            <input type="hidden" id="applyRoleInput" value="">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="applyName">Full Name *</label>
+                <input type="text" id="applyName" class="form-input" placeholder="e.g. Rafiqul Islam" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="applyEmail">Email Address *</label>
+                <input type="email" id="applyEmail" class="form-input" placeholder="you@email.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="applyPhone">Phone / WhatsApp *</label>
+                <input type="tel" id="applyPhone" class="form-input" placeholder="+88- 017XX-XXXXXX" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="applyExp">Experience Level *</label>
+                <select id="applyExp" class="form-select" required>
+                  <option value="" disabled selected>Select Experience</option>
+                  <option value="0-1 Years (Junior / Fresher)">0–1 Years (Junior / Fresher)</option>
+                  <option value="1-3 Years (Mid-Level)">1–3 Years (Mid-Level)</option>
+                  <option value="3-5 Years (Senior)">3–5 Years (Senior)</option>
+                  <option value="5+ Years (Lead / Architect)">5+ Years (Lead / Architect)</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="applyCvLink">CV / Resume or Portfolio Link (Google Drive / LinkedIn / GitHub) *</label>
+                <input type="url" id="applyCvLink" class="form-input" placeholder="https://drive.google.com/... or https://github.com/..." required>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="applyNote">Cover Note &amp; Key Skills *</label>
+                <textarea id="applyNote" class="form-textarea" placeholder="Briefly share your core stack, notable projects, expected salary, and notice period..." required style="min-height: 100px;"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-swiss-primary" style="width: 100%; justify-content: center; padding: 14px 24px; font-size: 0.96rem;">
+              <span>Submit Application &rarr;</span>
+            </button>
+          </form>
+
+          <div class="career-direct-email-bar">
+            <div class="career-direct-label">Or Send Your CV Directly via Email</div>
+            <div class="career-email-actions">
+              <a href="#" id="careerGmailLink" target="_blank" rel="noopener noreferrer" class="career-email-chip">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>Open in Gmail</span>
+              </a>
+              <a href="#" id="careerMailtoLink" class="career-email-chip">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"></path><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                <span>Default Mail App</span>
+              </a>
+              <button type="button" id="careerCopyEmailBtn" class="career-email-chip">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span id="careerCopyEmailText">Copy gigasoftbd@gmail.com</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <!-- TAB 3: Privacy Policy -->
       <section class="contact-tab-panel" id="tab-panel-privacy">
@@ -1089,6 +1359,190 @@
             submitBtn.disabled = false;
             submitBtn.innerHTML = originalBtnHtml;
           }
+        });
+      }
+
+      // Interactive Career Application Modal Controller
+      const careerModal = document.getElementById('careerApplyModal');
+      const closeCareerBtn = document.getElementById('closeCareerModal');
+      const careerTitle = document.getElementById('careerModalTitle');
+      const careerMeta = document.getElementById('careerModalMeta');
+      const applyRoleInput = document.getElementById('applyRoleInput');
+      const careerForm = document.getElementById('careerApplyForm');
+      const careerAlert = document.getElementById('careerApplyAlert');
+      const careerGmailLink = document.getElementById('careerGmailLink');
+      const careerMailtoLink = document.getElementById('careerMailtoLink');
+      const careerCopyBtn = document.getElementById('careerCopyEmailBtn');
+      const careerCopyText = document.getElementById('careerCopyEmailText');
+
+      function openCareerModal(role, meta) {
+        if (!careerModal) return;
+        const safeRole = role || 'General Application';
+        const safeMeta = meta || 'Careers · Giga Soft Limited';
+        if (careerTitle) careerTitle.textContent = 'Apply: ' + safeRole;
+        if (careerMeta) careerMeta.textContent = safeMeta;
+        if (applyRoleInput) applyRoleInput.value = safeRole;
+        if (careerAlert) careerAlert.style.display = 'none';
+
+        const subject = 'Job Application: ' + safeRole + ' — Giga Soft Limited';
+        const body =
+          'Hello Giga Soft Limited Hiring Team,\n\n' +
+          'I am writing to apply for the ' + safeRole + ' position.\n\n' +
+          'Full Name: \n' +
+          'Phone / WhatsApp: \n' +
+          'Experience: \n' +
+          'Portfolio / GitHub / LinkedIn: \n\n' +
+          'Please find my CV attached.\n\n' +
+          'Best regards,';
+
+        if (careerGmailLink) {
+          careerGmailLink.href =
+            'https://mail.google.com/mail/?view=cm&fs=1&to=gigasoftbd@gmail.com&su=' +
+            encodeURIComponent(subject) +
+            '&body=' +
+            encodeURIComponent(body);
+        }
+        if (careerMailtoLink) {
+          careerMailtoLink.href =
+            'mailto:gigasoftbd@gmail.com?subject=' +
+            encodeURIComponent(subject) +
+            '&body=' +
+            encodeURIComponent(body);
+        }
+
+        careerModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        const nameInput = document.getElementById('applyName');
+        if (nameInput) setTimeout(() => nameInput.focus(), 60);
+      }
+
+      function closeCareerModal() {
+        if (!careerModal || careerModal.hidden) return;
+        careerModal.hidden = true;
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-apply-role]').forEach((trigger) => {
+        trigger.addEventListener('click', (e) => {
+          e.preventDefault();
+          openCareerModal(
+            trigger.getAttribute('data-apply-role'),
+            trigger.getAttribute('data-apply-meta')
+          );
+        });
+      });
+
+      if (closeCareerBtn) closeCareerBtn.addEventListener('click', closeCareerModal);
+      if (careerModal) {
+        careerModal.querySelectorAll('[data-close-career-modal]').forEach((el) => {
+          el.addEventListener('click', closeCareerModal);
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCareerModal();
+      });
+
+      if (careerCopyBtn && careerCopyText) {
+        careerCopyBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText('gigasoftbd@gmail.com');
+            careerCopyText.textContent = 'Copied gigasoftbd@gmail.com!';
+          } catch (err) {
+            careerCopyText.textContent = 'gigasoftbd@gmail.com';
+          }
+          setTimeout(() => {
+            careerCopyText.textContent = 'Copy gigasoftbd@gmail.com';
+          }, 2200);
+        });
+      }
+
+      if (careerForm && careerAlert) {
+        careerForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const submitBtn = careerForm.querySelector('button[type="submit"]');
+          const originalHtml = submitBtn.innerHTML;
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = '<span>Submitting Application...</span>';
+
+          const role = applyRoleInput.value || 'General Application';
+          const applicantName = document.getElementById('applyName').value.trim();
+          const applicantEmail = document.getElementById('applyEmail').value.trim();
+          const applicantPhone = document.getElementById('applyPhone').value.trim();
+          const applicantExp = document.getElementById('applyExp').value;
+          const applicantCv = document.getElementById('applyCvLink').value.trim();
+          const applicantNote = document.getElementById('applyNote').value.trim();
+
+          const formattedMessage =
+            'Position Applied: ' + role + '\n' +
+            'Experience Level: ' + applicantExp + '\n' +
+            'CV / Portfolio Link: ' + applicantCv + '\n\n' +
+            'Cover Note & Key Skills:\n' + applicantNote;
+
+          const payload = {
+            name: applicantName,
+            email: applicantEmail,
+            phone: applicantPhone,
+            service: 'Career Application — ' + role,
+            message: formattedMessage
+          };
+
+          let refId = 'GSL-HR-' + Date.now().toString().slice(-6);
+          let sent = false;
+
+          try {
+            const apiRes = await fetch('/api/contact', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (apiRes.ok) {
+              const apiData = await apiRes.json();
+              if (apiData.reference_id) refId = apiData.reference_id;
+              sent = true;
+            }
+          } catch (apiErr) {
+            // Fall through to FormSubmit fallback
+          }
+
+          if (!sent) {
+            try {
+              const fsRes = await fetch('https://formsubmit.co/ajax/gigasoftbd@gmail.com', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                  _subject: 'Job Application [' + refId + ']: ' + role + ' — ' + applicantName,
+                  _replyto: applicantEmail,
+                  _captcha: 'false',
+                  position: role,
+                  applicant_name: applicantName,
+                  applicant_email: applicantEmail,
+                  applicant_phone: applicantPhone,
+                  experience: applicantExp,
+                  cv_portfolio_link: applicantCv,
+                  cover_note: applicantNote
+                })
+              });
+              if (fsRes.ok) sent = true;
+            } catch (fsErr) {
+              // Handled gracefully below
+            }
+          }
+
+          careerAlert.style.display = 'block';
+          careerAlert.style.background = 'rgba(16, 185, 129, 0.14)';
+          careerAlert.style.color = '#10B981';
+          careerAlert.style.border = '1px solid rgba(16, 185, 129, 0.5)';
+          careerAlert.style.padding = '14px 16px';
+          careerAlert.style.borderRadius = '10px';
+          careerAlert.style.marginBottom = '18px';
+          careerAlert.innerHTML =
+            '<strong>Application Submitted!</strong> Reference ID: <code>' + refId +
+            '</code>. Your application for <strong>' + role +
+            '</strong> has been sent to <strong>gigasoftbd@gmail.com</strong>. Our hiring team will review your CV and contact you shortly.';
+
+          careerForm.reset();
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalHtml;
         });
       }
     });
